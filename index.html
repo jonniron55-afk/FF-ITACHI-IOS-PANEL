@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090306">
+  <meta name="description" content="ITACHI iOS PANEL — Free Fire sensitivity and HUD preset organizer.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>ITACHI iOS PANEL</title>
+  <style>
+    :root{color-scheme:dark;--red:#ff1738;--bg:#080306;--panel:#16090e;--muted:#bbaab0}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#4b0717 0,transparent 38%),var(--bg);color:#fff;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    .wrap{max-width:760px;margin:auto;padding:18px 15px 36px}
+    header{border:1px solid #8d1028;border-radius:22px;padding:24px 20px;background:linear-gradient(130deg,#240610,#090306 70%);box-shadow:0 0 28px #ff173833;position:relative;overflow:hidden}
+    header:after{content:"卍";position:absolute;right:16px;top:-28px;font-size:160px;color:#ff173822}
+    .eyebrow{letter-spacing:4px;color:#ff8294;font-size:11px;font-weight:800}.title{font-size:clamp(34px,9vw,58px);font-weight:950;letter-spacing:-2px;margin:8px 0 0;text-shadow:0 0 18px #ff1738}.subtitle{color:#f5cbd2;letter-spacing:3px;font-size:12px;margin-top:5px}
+    .tag{display:inline-block;border:1px solid #ff1738;border-radius:999px;padding:6px 10px;color:#ff9aaa;font-size:11px;margin-top:16px}
+    .status{display:flex;justify-content:space-between;gap:10px;margin:14px 0}.chip{background:#16090e;border:1px solid #58202d;border-radius:13px;padding:12px;flex:1;font-size:12px;color:var(--muted)}.chip b{display:block;color:#fff;font-size:14px;margin-top:4px}
+    section{background:linear-gradient(145deg,#1b0b11,#0d070a);border:1px solid #762036;border-radius:18px;padding:17px;margin:14px 0;box-shadow:0 8px 25px #0008}
+    h2{font-size:18px;margin:0 0 4px}.hint{font-size:12px;color:var(--muted);margin:0 0 16px}
+    .range{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;margin:13px 0}.range label{font-weight:650}.range output{color:#ff9aaa;font-variant-numeric:tabular-nums;min-width:42px;text-align:right}
+    input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--red)}
+    .toggle{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid #ffffff12}.toggle small{display:block;color:var(--muted);margin-top:3px}
+    input[type=checkbox]{width:22px;height:22px;accent-color:var(--red)}
+    select{background:#251019;color:#fff;border:1px solid #6b2639;border-radius:10px;padding:11px;width:100%;margin-top:8px}
+    .buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}button{border:1px solid #ff1738;background:linear-gradient(120deg,#d80d2c,#74091c);color:#fff;border-radius:12px;padding:14px;font-weight:800;font-size:14px}button.secondary{background:#1b1115;border-color:#60303d}
+    nav{display:flex;justify-content:space-around;color:#ff9aaa;font-size:11px;padding:18px 4px 5px;letter-spacing:1px}
+    footer{text-align:center;color:#927e85;font-size:11px;line-height:1.6;margin-top:18px}
+    .toast{min-height:18px;color:#ff9aaa;font-size:12px;text-align:center;margin-top:10px}
+    @media(min-width:600px){.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid section{margin:0}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">FREE FIRE • iOS PRESET ORGANIZER</div>
+    <div class="title">ITACHI</div>
+    <div class="subtitle">IOS PANEL · PLAY • AIM • TRAIN</div>
+    <span class="tag">MANGEKYŌ THEME / V1.0</span>
+  </header>
+  <div class="status">
+    <div class="chip">STATUS<b>Preset editor</b></div>
+    <div class="chip">DEVICE<b id="device">iPhone</b></div>
+    <div class="chip">VERSION<b>1.0.0</b></div>
+  </div>
+  <section>
+    <h2>◉ Sensitivity presets</h2><p class="hint">Adjust and save your preferred in-game values manually.</p>
+    <div id="ranges"></div>
+    <label for="preset">Preset name</label>
+    <select id="preset"><option>Balanced</option><option>Drag practice</option><option>Precision</option><option>Custom</option></select>
+  </section>
+  <div class="grid">
+    <section>
+      <h2>✥ Drag practice</h2><p class="hint">Practice reminders only — no game automation.</p>
+      <div class="toggle"><div>Warm-up reminder<small>Remember to practice in Training</small></div><input type="checkbox" id="warmup" checked></div>
+      <div class="toggle"><div>Steady thumb reminder<small>Keep movements controlled</small></div><input type="checkbox" id="steady" checked></div>
+      <div class="toggle"><div>Auto-headshot cheat<small>Not supported</small></div><input type="checkbox" disabled></div>
+    </section>
+    <section>
+      <h2>▣ HUD notes</h2><p class="hint">Keep a note of your own layout preferences.</p>
+      <label for="hud">HUD layout</label>
+      <select id="hud"><option>Default</option><option>Two-finger</option><option>Three-finger</option><option>Four-finger</option></select>
+      <div class="range"><label for="buttonSize">Fire button size</label><output id="buttonSizeOut">50%</output><input id="buttonSize" type="range" min="20" max="100" value="50"></div>
+    </section>
+  </div>
+  <div class="buttons">
+    <button id="save">Save preset</button><button class="secondary" id="reset">Reset</button>
+  </div>
+  <div class="toast" id="toast" aria-live="polite"></div>
+  <nav><span>⌂ HOME</span><span>▥ PRESETS</span><span>◎ TRAINING</span><span>⚙ MORE</span></nav>
+  <footer>Unofficial fan-made preset organizer. Not affiliated with Garena.<br>Does not modify Free Fire files or provide cheats / auto-headshots.</footer>
+</div>
+<script>
+const names=["General","Red Dot","2× Scope","4× Scope","Sniper Scope","Free Look"];
+const defaults=[95,90,75,65,50,70];
+const ranges=document.getElementById("ranges");
+names.forEach((name,i)=>{
+ const row=document.createElement("div");row.className="range";
+ row.innerHTML=`<label for="r${i}">${name}</label><output id="o${i}">${defaults[i]}%</output><input id="r${i}" type="range" min="0" max="100" value="${defaults[i]}">`;
+ ranges.appendChild(row);
+ row.querySelector("input").addEventListener("input",e=>row.querySelector("output").textContent=e.target.value+"%");
+});
+const size=document.getElementById("buttonSize");
+size.addEventListener("input",()=>document.getElementById("buttonSizeOut").textContent=size.value+"%");
+const toast=document.getElementById("toast");
+function snapshot(){return {values:names.map((_,i)=>document.getElementById("r"+i).value),preset:document.getElementById("preset").value,hud:document.getElementById("hud").value,warmup:document.getElementById("warmup").checked,steady:document.getElementById("steady").checked,buttonSize:size.value}}
+document.getElementById("save").onclick=()=>{localStorage.setItem("itachi-preset",JSON.stringify(snapshot()));toast.textContent="Preset saved on this device."};
+document.getElementById("reset").onclick=()=>{defaults.forEach((v,i)=>{document.getElementById("r"+i).value=v;document.getElementById("o"+i).textContent=v+"%"});document.getElementById("preset").value="Balanced";document.getElementById("hud").value="Default";size.value=50;document.getElementById("buttonSizeOut").textContent="50%";toast.textContent="Settings reset."};
+try{const s=JSON.parse(localStorage.getItem("itachi-preset"));if(s){s.values.forEach((v,i)=>{document.getElementById("r"+i).value=v;document.getElementById("o"+i).textContent=v+"%"});document.getElementById("preset").value=s.preset;document.getElementById("hud").value=s.hud;document.getElementById("warmup").checked=s.warmup;document.getElementById("steady").checked=s.steady;size.value=s.buttonSize;document.getElementById("buttonSizeOut").textContent=s.buttonSize+"%";}}catch(e){}
+if("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body></html>

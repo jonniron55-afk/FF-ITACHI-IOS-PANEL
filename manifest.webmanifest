@@ -1,0 +1,9 @@
+{
+  "name": "ITACHI iOS PANEL",
+  "short_name": "ITACHI PANEL",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#080306",
+  "theme_color": "#090306",
+  "description": "Unofficial Free Fire sensitivity and HUD preset organizer."
+}
